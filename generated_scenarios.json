@@ -1,0 +1,93 @@
+{
+  "generated_at": "2026-03-28T17:58:47",
+  "records": [
+    {
+      "scenario_id": "20260328175847-qb-third-and-long",
+      "created_at": "2026-03-28T17:58:47",
+      "position": "QB",
+      "type": "QUESTION",
+      "family": "third_and_long",
+      "title": "Football IQ Scenario - 3rd and Long (QB)",
+      "description": "3rd and 14 on your own 47-yard line.\n6:44 left in the 4th quarter, trailing by 7, with 3 timeouts remaining.\nBall on the right hash. The defense is showing Cover 3 with both linebackers mugged in the A-gaps.\n\nWhat does this defensive look tell you before the snap, and what is the safest way to attack it? Would you rather answer this with the run game, quick game, protection adjustment, or an aggressive throw? Explain why.",
+      "scenario_data": {
+        "family": "third_and_long",
+        "down": 3,
+        "distance": 14,
+        "yards_to_goal": 53,
+        "quarter": 4,
+        "clock": "6:44",
+        "score_diff": -7,
+        "timeouts": 3,
+        "hash": "right",
+        "defensive_shell": "Cover 3",
+        "pressure_indicator": "both linebackers mugged in the A-gaps"
+      }
+    },
+    {
+      "scenario_id": "20260328175847-qb-two-minute",
+      "created_at": "2026-03-28T17:58:47",
+      "position": "QB",
+      "type": "QUESTION",
+      "family": "two_minute",
+      "title": "Football IQ Scenario - Two-Minute Drill (QB)",
+      "description": "1st and 10 on your own 49-yard line.\n0:37 left in the 2nd quarter, trailing by 7, with 2 timeouts remaining.\nBall on the left hash. The defense is showing quarters with corners playing outside leverage near the sticks.\n\nWhat is the best type of call here based on the clock, score, and defensive look? Can you afford to run the ball, or does the situation push you toward a pass? Explain how you are balancing aggressiveness with clock awareness.",
+      "scenario_data": {
+        "family": "two_minute",
+        "down": 1,
+        "distance": 10,
+        "yards_to_goal": 51,
+        "quarter": 2,
+        "clock": "0:37",
+        "score_diff": -7,
+        "timeouts": 2,
+        "hash": "left",
+        "defensive_shell": "quarters",
+        "pressure_indicator": "corners playing outside leverage near the sticks"
+      }
+    },
+    {
+      "scenario_id": "20260328175847-wr-red-zone",
+      "created_at": "2026-03-28T17:58:47",
+      "position": "WR",
+      "type": "QUESTION",
+      "family": "red_zone",
+      "title": "Football IQ Scenario - Red Zone (WR)",
+      "description": "2nd and 8 on the opponent's 19-yard line.\n0:48 left in the 3rd quarter, leading by 7, with 1 timeout remaining.\nBall on the right hash. The defense is showing Cover 0 with an overloaded look to the field. As a receiver, think about space, coverage structure, and how you can help the quarterback.\n\nIf pressure comes, how can you help the quarterback right now? What should you recognize before the snap, and where do you think the ball could come out quickly?",
+      "scenario_data": {
+        "family": "red_zone",
+        "down": 2,
+        "distance": 8,
+        "yards_to_goal": 19,
+        "quarter": 3,
+        "clock": "0:48",
+        "score_diff": 7,
+        "timeouts": 1,
+        "hash": "right",
+        "defensive_shell": "Cover 0",
+        "pressure_indicator": "an overloaded look to the field"
+      }
+    },
+    {
+      "scenario_id": "20260328175847-rb-third-and-long",
+      "created_at": "2026-03-28T17:58:47",
+      "position": "RB",
+      "type": "QUESTION",
+      "family": "third_and_long",
+      "title": "Football IQ Scenario - 3rd and Long (RB)",
+      "description": "3rd and 8 on your own 48-yard line.\n1:51 left in the 2nd quarter, trailing by 7, with 2 timeouts remaining.\nBall on the left hash. The defense is showing Cover 3 with both linebackers mugged in the A-gaps. As the back, think about the box picture, protection, and whether your value is bigger in the run or pass game.\n\nWhat pressure issue do you see here, and how could it affect your job? Do you think your biggest value on this snap is in protection, as a run threat, or as an outlet in the pass game? Explain why.",
+      "scenario_data": {
+        "family": "third_and_long",
+        "down": 3,
+        "distance": 8,
+        "yards_to_goal": 52,
+        "quarter": 2,
+        "clock": "1:51",
+        "score_diff": -7,
+        "timeouts": 2,
+        "hash": "left",
+        "defensive_shell": "Cover 3",
+        "pressure_indicator": "both linebackers mugged in the A-gaps"
+      }
+    }
+  ]
+}

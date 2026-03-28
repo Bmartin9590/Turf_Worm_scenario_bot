@@ -1,0 +1,40 @@
+{
+  "generated_at": "2026-03-28T17:59:15",
+  "reference_day": "2026-03-28",
+  "total_responses_loaded": 5,
+  "leaderboard": [
+    {
+      "player_name": "Jake",
+      "position": "QB",
+      "scenarios_completed": 2,
+      "average_score": 9.5,
+      "participation_bonus": 4,
+      "streak_days": 1,
+      "streak_bonus": 1,
+      "weekly_score": 100.0,
+      "total_weekly_xp": 40
+    },
+    {
+      "player_name": "Marcus",
+      "position": "WR",
+      "scenarios_completed": 1,
+      "average_score": 9.0,
+      "participation_bonus": 2,
+      "streak_days": 1,
+      "streak_bonus": 1,
+      "weekly_score": 93.0,
+      "total_weekly_xp": 20
+    },
+    {
+      "player_name": "Eli",
+      "position": "RB",
+      "scenarios_completed": 2,
+      "average_score": 8.0,
+      "participation_bonus": 4,
+      "streak_days": 1,
+      "streak_bonus": 1,
+      "weekly_score": 85.0,
+      "total_weekly_xp": 30
+    }
+  ]
+}
