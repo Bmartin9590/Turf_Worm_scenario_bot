@@ -23,6 +23,17 @@ Generate leaderboard demo output:
 python3 leaderboard_demo.py
 ```
 
+Run a coach review pass on the generator:
+
+```bash
+python3 generator_review.py --count-per-position 5 --seed 42
+```
+
+This writes:
+
+- `generator_review.md`: a readable batch review packet
+- `generator_review.json`: the raw generated review data
+
 Post a generated scenario to Google Classroom:
 
 ```bash

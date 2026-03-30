@@ -94,7 +94,7 @@ def format_field_position(yards_to_goal: int) -> str:
 
 def format_down_distance(down: int, distance: int, yards_to_goal: int) -> str:
     if is_goal_to_go(distance, yards_to_goal):
-        return f"{ordinal(down)} and goal from the {yards_to_goal}"
+        return f"{ordinal(down)} and goal at the opponent's {yards_to_goal}-yard line"
     return f"{ordinal(down)} and {distance} {format_field_position(yards_to_goal)}"
 
 
@@ -113,6 +113,18 @@ def infer_field_zone(yards_to_goal: int) -> str:
     if yards_to_goal <= 75:
         return "open_field"
     return "backed_up"
+
+
+def format_hash_location(hash_location: str) -> str:
+    if hash_location == "middle":
+        return "middle of the field"
+    return f"{hash_location} hash"
+
+
+def with_article(value: str) -> str:
+    if value[:1].lower() in {"a", "e", "i", "o", "u"}:
+        return f"an {value}"
+    return f"a {value}"
 
 
 # --------------------------------------------------
@@ -148,15 +160,22 @@ def generate_open_field() -> Dict:
         "distance": clamp_distance_to_goal(distance, yards_to_goal),
         "yards_to_goal": yards_to_goal,
         "quarter": random.choice([1, 2, 3, 4]),
-        "clock": random.choice(["11:24", "9:41", "7:18", "5:52", "4:03"]),
+        "clock": random.choice(["9:24", "8:41", "7:18", "5:52", "4:03"]),
         "score_diff": random.choice([-7, -3, 0, 3, 7]),
         "timeouts": random.randint(0, 3),
         "hash": random.choice(["left", "middle", "right"]),
-        "defensive_shell": random.choice(["Cover 3", "two-high shell", "Cover 1"]),
+        "defensive_shell": random.choice(["single-high shell", "two-high shell", "quarters shell"]),
+        "defensive_front": random.choice(["even front", "odd front", "mint front", "four-down front"]),
+        "corner_leverage": random.choice([
+            "corners off with outside leverage",
+            "corners pressed outside",
+            "corners soft at 6 yards",
+            "boundary corner pressed and field corner off",
+        ]),
         "pressure_indicator": random.choice([
             "the Rover apexed over #2",
-            "stacked linebackers in the box",
-            "the field safety cheated down pre-snap",
+            "both inside linebackers stacked at 4 yards",
+            "the field safety creeping toward the line of scrimmage pre-snap",
             "the boundary corner pressed over #1",
         ]),
     }
@@ -172,15 +191,22 @@ def generate_third_and_long() -> Dict:
         "distance": distance,
         "yards_to_goal": yards_to_goal,
         "quarter": random.choice([1, 2, 3, 4]),
-        "clock": random.choice(["10:12", "6:44", "3:28", "1:51"]),
+        "clock": random.choice(["9:12", "6:44", "3:28", "1:51"]),
         "score_diff": random.choice([-10, -7, -4, 0, 3]),
         "timeouts": random.randint(0, 3),
         "hash": random.choice(["left", "middle", "right"]),
-        "defensive_shell": random.choice(["Tampa 2", "Cover 3", "2-man", "two-high shell"]),
+        "defensive_shell": random.choice(["single-high shell", "two-high shell", "quarters shell"]),
+        "defensive_front": random.choice(["odd front", "even front", "mint front", "four-down front"]),
+        "corner_leverage": random.choice([
+            "corners off at the sticks",
+            "corners soft with inside leverage",
+            "corners bailing with outside leverage",
+            "corners pressed outside",
+        ]),
         "pressure_indicator": random.choice([
             "both linebackers mugged in the A-gaps",
             "a simulated pressure look from the field",
-            "a dime package with soft corners",
+            "the nickel walked up over the slot",
             "the Rover threatening pressure off the edge",
         ]),
     }
@@ -209,12 +235,19 @@ def generate_red_zone() -> Dict:
         "score_diff": random.choice([-7, -4, 0, 3, 7]),
         "timeouts": random.randint(0, 3),
         "hash": random.choice(["left", "middle", "right"]),
-        "defensive_shell": random.choice(["Cover 1", "quarters", "Cover 0", "two-high shell"]),
+        "defensive_shell": random.choice(["single-high shell", "quarters shell", "Cover 0", "two-high shell"]),
+        "defensive_front": random.choice(["even front", "odd front", "mint front", "goal-line front"]),
+        "corner_leverage": random.choice([
+            "corners pressed outside",
+            "corners pressed inside",
+            "corners sitting low and square",
+            "corners tight with no cushion",
+        ]),
         "pressure_indicator": random.choice([
             "corners pressed on all wide receivers",
             "the boundary safety rolled down late",
             "the linebackers crowding the interior gaps",
-            "an overloaded look to the field",
+            "extra second-level pressure to the field",
         ]),
     }
 
@@ -234,7 +267,13 @@ def generate_goal_to_go() -> Dict:
         "score_diff": random.choice([-4, -3, 0, 3, 7]),
         "timeouts": random.randint(0, 3),
         "hash": random.choice(["left", "middle", "right"]),
-        "defensive_shell": random.choice(["Cover 0", "Cover 1", "quarters"]),
+        "defensive_shell": random.choice(["Cover 0", "single-high shell", "quarters shell"]),
+        "defensive_front": random.choice(["goal-line front", "odd front", "even front"]),
+        "corner_leverage": random.choice([
+            "corners pressed outside",
+            "corners pressed with inside leverage",
+            "corners tight with no cushion",
+        ]),
         "pressure_indicator": random.choice([
             "corners pressed with no cushion",
             "both backers mugged in the A-gaps",
@@ -268,13 +307,24 @@ def generate_two_minute() -> Dict:
         "score_diff": random.choice([-8, -7, -4, -3, 0]),
         "timeouts": random.randint(0, 2),
         "hash": random.choice(["left", "middle", "right"]),
-        "defensive_shell": random.choice(["two-high shell", "Cover 2", "quarters", "Cover 3"]),
+        "defensive_shell": random.choice(["two-high shell", "quarters shell", "single-high shell"]),
+        "defensive_front": random.choice(["odd front", "even front", "mint front", "four-down front"]),
+        "corner_leverage": random.choice([
+            "corners off at the sticks",
+            "corners outside with depth",
+            "corners pressed outside",
+            "corners soft with outside leverage",
+        ]),
         "pressure_indicator": random.choice([
             "corners playing outside leverage near the sticks",
             "the Rover widened over the slot",
             "both linebackers sugaring the A-gaps",
             "the safeties holding depth pre-snap",
         ]),
+        "next_possession": (
+            random.choice(["you get the ball after halftime", "the defense gets the ball after halftime"])
+            if quarter == 2 else None
+        ),
     }
 
 
@@ -393,6 +443,8 @@ def infer_decision_focus(scenario: Dict, position: str) -> str:
             return "qb_red_zone_pressure_decision"
         if is_two_minute_style:
             return "qb_clock_and_call"
+        if scenario["down"] == 1 and scenario["distance"] == 10 and scenario["yards_to_goal"] >= 70:
+            return "qb_drive_starter"
         if is_pressure_look:
             return "qb_pressure_answer"
         if is_red_zone:
@@ -402,13 +454,19 @@ def infer_decision_focus(scenario: Dict, position: str) -> str:
         return "qb_best_call"
 
     if position == "WR":
+        if is_two_minute_style:
+            return "wr_sideline_or_sticks"
         if is_pressure_look:
             return "wr_hot_answer"
         if is_red_zone:
             return "wr_red_zone_spacing"
+        if scenario["down"] == 3 and scenario["distance"] >= 5:
+            return "wr_sticks_and_leverage"
         return "wr_leverage"
 
     if position == "RB":
+        if is_two_minute_style:
+            return "rb_clock_and_protection"
         if is_pressure_look:
             return "rb_protection"
         if is_red_zone:
@@ -416,6 +474,8 @@ def infer_decision_focus(scenario: Dict, position: str) -> str:
         return "rb_fit"
 
     if position == "OL":
+        if is_two_minute_style:
+            return "ol_pass_set_alert"
         if is_pressure_look:
             return "ol_pressure_identification"
         if is_red_zone:
@@ -460,6 +520,12 @@ def build_qb_question(scenario: Dict, focus: str) -> str:
             "Explain why."
         )
 
+    if focus == "qb_drive_starter":
+        return (
+            "You are backed up a little here, so what feels like a good drive starter? "
+            "What call gives you a clean first play without putting the offense behind the chains, and what in the defensive look points you there?"
+        )
+
     if focus == "qb_red_zone_decision":
         return (
             "What type of call gives you the best chance to score here without forcing the ball? "
@@ -483,21 +549,33 @@ def build_wr_question(scenario: Dict, focus: str) -> str:
     High school WR version:
     keep it simpler and more practical than clinic-style route language.
     """
+    if focus == "wr_sideline_or_sticks":
+        return (
+            "With the clock like this, where do you need to win first: at the sticks or on the sideline? "
+            "What should you see before the snap about the coverage so you can get open fast and help the quarterback stay on schedule?"
+        )
+
     if focus == "wr_hot_answer":
         return (
-            "If pressure comes, how can you help the quarterback right now? "
-            "What should you recognize before the snap, and where do you think the ball could come out quickly?"
+            "If pressure comes, how do you become the quarterback's fast answer? "
+            "What should you see before the snap about leverage or pressure, and where can you get your eyes and body fast so the ball can come out now?"
         )
 
     if focus == "wr_red_zone_spacing":
         return (
-            "Because the field is tighter here, where is the best space for the offense to attack? "
-            "What do you think your job is on this snap to help create a clean throwing window?"
+            "Down here the field gets tight fast, so where is the cleanest space to win? "
+            "What do you need to do on this rep to give the quarterback a clean window and stay away from extra defenders?"
+        )
+
+    if focus == "wr_sticks_and_leverage":
+        return (
+            "Where are the sticks and how should that change the way you run this rep? "
+            "Do you feel like this look asks you to win with leverage, settle in space, or be strong through contact at the marker?"
         )
 
     return (
-        "What does this defensive look tell you before the snap? "
-        "Do you think this is more likely man or zone, and how should that affect the way you play this rep?"
+        "What does this look tell you before the snap? "
+        "Do you think it is man or zone, and how should that change your release, your eyes, and how you expect the rep to play out?"
     )
 
 
@@ -506,21 +584,27 @@ def build_rb_question(scenario: Dict, focus: str) -> str:
     High school RB version:
     focus on protection, run value, and simple role clarity.
     """
+    if focus == "rb_clock_and_protection":
+        return (
+            "With the clock moving, what is your first job on this snap? "
+            "Do you need to think protection first, checkdown value, or run threat, and how does the situation change your answer?"
+        )
+
     if focus == "rb_protection":
         return (
             "What pressure issue do you see here, and how could it affect your job? "
-            "Do you think your biggest value on this snap is in protection, as a run threat, or as an outlet in the pass game? Explain why."
+            "Is your biggest value on this snap in protection, as a run threat, or as an outlet for the quarterback? Explain why."
         )
 
     if focus == "rb_run_or_release":
         return (
             "Based on this look, do you think the offense has a better chance running the ball or throwing it? "
-            "What would your job need to be to help the play succeed?"
+            "If this were inside run, outside run, or play-action, which one feels cleanest and what would your job have to be to make it work?"
         )
 
     return (
-        "What do you notice about the box and second-level defenders here? "
-        "How does that affect what you think your responsibility should be on this snap?"
+        "What do you notice about the box count and the second level here? "
+        "If this is a run, where does it feel clean or dirty, and if it turns into pass protection, what changes for you?"
     )
 
 
@@ -529,9 +613,15 @@ def build_ol_question(scenario: Dict, focus: str) -> str:
     High school OL version:
     focus on identifying the problem, communication, and whether the look favors run/pass.
     """
+    if focus == "ol_pass_set_alert":
+        return (
+            "With this clock situation, what has to be clean up front if the offense is throwing it? "
+            "Where could the problem show up, and what has to be communicated before the snap so the quarterback can trust the pocket?"
+        )
+
     if focus == "ol_pressure_identification":
         return (
-            "Where is the biggest pressure threat coming from, and what has to be communicated up front? "
+            "Where is the biggest pressure threat coming from in this front, and what has to be communicated up front? "
             "What is the offensive line's biggest job here before the ball is snapped?"
         )
 
@@ -542,8 +632,8 @@ def build_ol_question(scenario: Dict, focus: str) -> str:
         )
 
     return (
-        "What is the first thing you identify in this front, and what does the offensive line need to handle well here? "
-        "Do you think this look is friendlier to the run or the pass?"
+        "What is the first thing you identify in this front, and what does the offensive line need to get right? "
+        "Does this front help the run game, help the pass game, or make one of them harder?"
     )
 
 def build_team_question(scenario: Dict, focus: str) -> str:
@@ -600,6 +690,8 @@ def smart_question_text(scenario: Dict, position: str) -> str:
         return build_rb_question(scenario, focus)
     if position == "OL":
         return build_ol_question(scenario, focus)
+    if position == "TEAM":
+        return build_team_question(scenario, focus)
 
     return "What is the best answer to this look and why?"
 
@@ -609,41 +701,47 @@ def position_detail_line(scenario: Dict, position: str) -> str:
 
     if position == "QB":
         return (
-            f"Ball on the {scenario['hash']} hash. "
-            f"The defense is showing {scenario['defensive_shell']} with {scenario['pressure_indicator']}."
+            f"Ball on the {format_hash_location(scenario['hash'])}. "
+            f"The defense is presenting {with_article(scenario['defensive_shell'])} look from {with_article(scenario['defensive_front'])} with "
+            f"{scenario['corner_leverage']} and {scenario['pressure_indicator']}."
         )
 
     if position == "WR":
         return (
-            f"Ball on the {scenario['hash']} hash. "
-            f"The defense is showing {scenario['defensive_shell']} with {scenario['pressure_indicator']}. "
-            f"As a receiver, think about space, coverage structure, and how you can help the quarterback."
+            f"Ball on the {format_hash_location(scenario['hash'])}. "
+            f"The defense is presenting {with_article(scenario['defensive_shell'])} look from {with_article(scenario['defensive_front'])} with "
+            f"{scenario['corner_leverage']} and {scenario['pressure_indicator']}. "
+            f"As a receiver, think about leverage, where the help is, and how fast you can give the quarterback an answer."
         )
 
     if position == "RB":
         return (
-            f"Ball on the {scenario['hash']} hash. "
-            f"The defense is showing {scenario['defensive_shell']} with {scenario['pressure_indicator']}. "
-            f"As the back, think about the box picture, protection, and whether your value is bigger in the run or pass game."
+            f"Ball on the {format_hash_location(scenario['hash'])}. "
+            f"The defense is presenting {with_article(scenario['defensive_shell'])} look from {with_article(scenario['defensive_front'])} with "
+            f"{scenario['corner_leverage']} and {scenario['pressure_indicator']}. "
+            f"As the back, think about the box count, protection picture, and whether your value is bigger in the run or pass game."
         )
 
     if position == "OL":
         return (
-            f"Ball on the {scenario['hash']} hash. "
-            f"The defense is showing {scenario['defensive_shell']} with {scenario['pressure_indicator']}. "
-            f"Up front, think about the front structure, pressure threats, and communication."
+            f"Ball on the {format_hash_location(scenario['hash'])}. "
+            f"The defense is presenting {with_article(scenario['defensive_shell'])} look from {with_article(scenario['defensive_front'])} with "
+            f"{scenario['corner_leverage']} and {scenario['pressure_indicator']}. "
+            f"Up front, think about the front, the pressure picture, and what has to be communicated before the ball is snapped."
         )
 
     if position == "TEAM":
         return (
-            f"Ball on the {scenario['hash']} hash. "
-            f"The defense is showing {scenario['defensive_shell']} with {scenario['pressure_indicator']}. "
+            f"Ball on the {format_hash_location(scenario['hash'])}. "
+            f"The defense is presenting {with_article(scenario['defensive_shell'])} look from {with_article(scenario['defensive_front'])} with "
+            f"{scenario['corner_leverage']} and {scenario['pressure_indicator']}. "
             f"Think about the situation from the offense's point of view and what gives the team the best answer here."
         )
 
     return (
-        f"Ball on the {scenario['hash']} hash. "
-        f"The defense is showing {scenario['defensive_shell']} with {scenario['pressure_indicator']}."
+        f"Ball on the {format_hash_location(scenario['hash'])}. "
+        f"The defense is presenting {with_article(scenario['defensive_shell'])} look from {with_article(scenario['defensive_front'])} with "
+        f"{scenario['corner_leverage']} and {scenario['pressure_indicator']}."
     )
 
 
@@ -661,6 +759,8 @@ def format_prompt(scenario: Dict, position: str = "QB") -> str:
         f"{score_text(scenario['score_diff'])}, with {scenario['timeouts']} timeout"
         f"{'' if scenario['timeouts'] == 1 else 's'} remaining."
     )
+    if scenario.get("next_possession"):
+        line2 += f" {scenario['next_possession'].capitalize()}."
 
     line3 = position_detail_line(scenario, position)
     line4 = smart_question_text(scenario, position)
@@ -680,6 +780,7 @@ def generate_scenario_record(
     position = normalize_position(position)
     scenario = build_scenario()
     created_at = datetime.now().isoformat(timespec="seconds")
+    focus = infer_decision_focus(scenario, position)
 
     family_titles = {
         "open_field": "Football IQ Scenario - Open Field",
@@ -697,6 +798,7 @@ def generate_scenario_record(
         "position": position,
         "type": scenario_type,
         "family": scenario["family"],
+        "focus": focus,
         "title": title,
         "description": description,
         "scenario_data": scenario,
